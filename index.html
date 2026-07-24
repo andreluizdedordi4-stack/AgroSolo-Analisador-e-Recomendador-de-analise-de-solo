@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calagem e Adubação — RS/SC (multi-cultura)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --soil-dark:#2b2013;
+    --soil-mid:#5c4326;
+    --pod-gold:#c69a3d;
+    --pod-gold-dark:#9c7526;
+    --leaf-green:#33532f;
+    --leaf-green-dark:#213820;
+    --cream:#f6f1e4;
+    --paper:#fffdf7;
+    --line:#ddd2b6;
+    --ink:#241f14;
+    --ink-soft:#5a5240;
+    --warn:#a3402b;
+    --ok:#33532f;
+    --radius:3px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Source Sans 3', sans-serif;
+    font-size:15px;
+    line-height:1.5;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px 80px;}
+
+  /* HERO */
+  .hero{
+    background:
+      linear-gradient(180deg, rgba(43,32,19,0.94), rgba(43,32,19,0.88)),
+      repeating-linear-gradient(115deg, #3a2c19 0 2px, #2b2013 2px 40px);
+    color:var(--cream);
+    padding:56px 24px 46px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-inner{max-width:1180px;margin:0 auto;position:relative;z-index:2;}
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--pod-gold);
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--pod-gold);display:inline-block;}
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(32px,5vw,52px);
+    line-height:1.04;
+    margin:0 0 14px;
+    max-width:820px;
+  }
+  h1 em{font-style:italic;font-weight:400;color:var(--pod-gold);}
+  .hero p{max-width:640px;color:#d8cfb8;font-size:16px;margin:0;}
+  .pod-row{position:absolute;right:-40px;top:0;bottom:0;width:340px;opacity:.5;}
+
+  /* LAYOUT */
+  .grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:28px;
+    margin-top:22px;
+    position:relative;
+    z-index:3;
+  }
+  @media (max-width:900px){ .grid{grid-template-columns:1fr;} }
+
+  .card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:26px 26px 28px;
+  }
+  .card + .card{margin-top:22px;}
+
+  .section-title{
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--pod-gold-dark);
+    margin:0 0 4px;
+  }
+  .card h2{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:22px;
+    margin:0 0 18px;
+    color:var(--leaf-green-dark);
+    border-bottom:1px solid var(--line);
+    padding-bottom:12px;
+  }
+
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+  .field-row.single{grid-template-columns:1fr;}
+  .field-row.triple{grid-template-columns:1fr 1fr 1fr;}
+  label{
+    display:block;
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--ink-soft);
+    margin-bottom:5px;
+  }
+  label .unit{font-weight:400;color:#93876a;font-family:'Space Mono',monospace;font-size:11px;}
+  input[type=number], select{
+    width:100%;
+    padding:9px 10px;
+    border:1px solid #c9bd9c;
+    border-radius:var(--radius);
+    background:#fffefb;
+    font-family:'Space Mono', monospace;
+    font-size:14px;
+    color:var(--ink);
+  }
+  select{font-family:'Source Sans 3',sans-serif;font-size:14px;}
+  input:focus, select:focus{outline:2px solid var(--leaf-green); outline-offset:1px;}
+
+  .hint{font-size:12px;color:#8a7f63;margin-top:-8px;margin-bottom:16px;}
+
+  fieldset{border:none;padding:0;margin:0 0 22px;}
+  fieldset legend{
+    font-family:'Space Mono',monospace;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--leaf-green-dark);
+    padding:0 0 8px;
+    border-bottom:1px dashed var(--line);
+    width:100%;
+    margin-bottom:14px;
+  }
+
+  button.calc{
+    width:100%;
+    background:var(--leaf-green);
+    color:#f5f1e0;
+    border:none;
+    padding:14px;
+    font-family:'Space Mono',monospace;
+    font-size:13px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    border-radius:var(--radius);
+    cursor:pointer;
+    transition:background .15s ease;
+  }
+  button.calc:hover{background:var(--leaf-green-dark);}
+
+  /* RESULTS */
+  .empty-state{
+    color:#8a7f63;
+    font-size:14px;
+    padding:30px 10px;
+    text-align:center;
+    border:1px dashed var(--line);
+    border-radius:var(--radius);
+  }
+
+  .kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px;}
+  .kpi{
+    background:var(--cream);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:12px 12px 10px;
+  }
+  .kpi .k-label{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:#8a7f63;font-family:'Space Mono',monospace;}
+  .kpi .k-value{font-family:'Fraunces',serif;font-size:22px;font-weight:600;color:var(--leaf-green-dark);margin-top:2px;}
+  .kpi .k-value.warn{color:var(--warn);}
+  .kpi .k-sub{font-size:11px;color:#93876a;}
+
+  .gauge-wrap{margin:10px 0 22px;}
+  .gauge-label-row{display:flex;justify-content:space-between;font-size:11px;font-family:'Space Mono',monospace;color:#8a7f63;margin-bottom:6px;}
+  .gauge{
+    position:relative;height:26px;border-radius:20px;
+    background:linear-gradient(90deg,#a3402b 0 40%, #c69a3d 40% 65%, #33532f 65% 100%);
+    overflow:visible;
+  }
+  .gauge-marker{
+    position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--ink);
+    box-shadow:0 0 0 2px var(--paper);
+  }
+  .gauge-target{
+    position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff;
+    border-left:2px dashed var(--ink-soft);
+  }
+
+  .result-line{
+    display:flex;justify-content:space-between;align-items:baseline;
+    padding:9px 0;border-bottom:1px solid var(--line);
+    font-size:13.5px;
+  }
+  .result-line:last-child{border-bottom:none;}
+  .result-line .rl-label{color:var(--ink-soft);}
+  .result-line .rl-value{font-family:'Space Mono',monospace;font-weight:700;color:var(--ink);}
+
+  .verdict{
+    margin-top:14px;
+    padding:14px 16px;
+    border-radius:var(--radius);
+    font-size:14px;
+    border-left:4px solid var(--leaf-green);
+    background:#eef2e6;
+    color:var(--leaf-green-dark);
+  }
+  .verdict.warn{border-left-color:var(--warn); background:#f6e9e3; color:#7a2c1c;}
+  .verdict b{font-family:'Fraunces',serif;font-size:15px;}
+
+  .table-mini{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px;}
+  .table-mini th, .table-mini td{border:1px solid var(--line);padding:6px 8px;text-align:left;}
+  .table-mini th{background:var(--cream);font-family:'Space Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;}
+  .table-mini input{padding:4px 6px;font-size:12px;}
+
+  details{margin-bottom:14px;}
+  summary{cursor:pointer;font-weight:600;color:var(--leaf-green-dark);font-size:13.5px;padding:4px 0;}
+
+  .foot-note{
+    margin-top:40px;padding-top:24px;border-top:1px solid var(--line);
+    font-size:12.5px;color:#8a7f63;
+  }
+  .foot-note h3{font-family:'Fraunces',serif;font-size:15px;color:var(--ink);margin:0 0 8px;}
+  .foot-note ul{margin:6px 0;padding-left:18px;}
+
+  .tag{
+    display:inline-block;font-family:'Space Mono',monospace;font-size:10px;text-transform:uppercase;
+    padding:2px 7px;border-radius:20px;background:var(--pod-gold);color:#2b2013;margin-left:6px;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">CQFS-RS/SC · SISTEMA DE RECOMENDAÇÃO</div>
+    <h1>Calagem e adubação <em>por cultura</em></h1>
+    <p>Calculadora técnica baseada na análise de solo, para lavouras do Rio Grande do Sul e Santa Catarina. Escolha a cultura, preencha o laudo do laboratório e obtenha a necessidade de calcário e a recomendação de N, P₂O₅ e K₂O.</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div id="demo-banner" class="card" style="margin-top:-30px;position:relative;z-index:4;border-left:4px solid var(--warn);background:#f6e9e3;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">
+      <div>
+        <b style="font-family:'Fraunces',serif;font-size:16px;color:#7a2c1c;">⚠ Este formulário está preenchido com dados de EXEMPLO</b>
+        <p style="margin:6px 0 0;font-size:13.5px;color:#7a2c1c;max-width:560px;">
+          Os números atuais nos campos abaixo são apenas para você testar a ferramenta — não são dados reais de nenhuma lavoura.
+          Substitua todos os campos pelos valores do laudo do seu laboratório antes de usar o resultado para decidir alguma coisa.
+        </p>
+      </div>
+      <button onclick="limparFormulario()" style="white-space:nowrap;background:var(--warn);color:#fff;border:none;padding:12px 18px;font-family:'Space Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.06em;border-radius:3px;cursor:pointer;">
+        Limpar e inserir meus dados
+      </button>
+    </div>
+  </div>
+  <div class="grid">
+
+    <!-- ===================== INPUT COLUMN ===================== -->
+    <div>
+      <div class="card">
+        <div class="section-title">Etapa 1</div>
+        <h2>Cultura e identificação da gleba</h2>
+
+        <fieldset>
+          <legend>Cultura</legend>
+          <div class="field-row single">
+            <div>
+              <select id="cultura" onchange="alternarCultura()">
+                <option value="soja">Soja</option>
+                <option value="milho">Milho</option>
+                <option value="trigo">Trigo</option>
+                <option value="feijao">Feijão</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="field-row triple">
+          <div>
+            <label>Área <span class="unit">ha</span></label>
+            <input type="number" id="area" value="10" step="0.1" min="0">
+          </div>
+          <div>
+            <label>Produtividade esperada <span class="unit">t/ha</span></label>
+            <input type="number" id="produtividade" value="3" step="0.1" min="0">
+          </div>
+          <div>
+            <label>Sistema de cultivo</label>
+            <select id="sistema">
+              <option value="pd">Plantio direto consolidado</option>
+              <option value="conv">Convencional / implantação</option>
+            </select>
+          </div>
+        </div>
+        <p class="hint" id="hint-rendref">Rendimento de referência da tabela: <b>3 t/ha</b> (soja). Acima disso, a dose de P e K é acrescida automaticamente.</p>
+
+        <fieldset>
+          <legend>Correção de P e K</legend>
+          <div class="field-row">
+            <div>
+              <label>Esta é a 1ª ou 2ª aplicação da correção?</label>
+              <select id="aplicacaoPK">
+                <option value="1">1º cultivo (primeira correção nesta área)</option>
+                <option value="2">2º cultivo (já corrigi no cultivo anterior)</option>
+              </select>
+            </div>
+            <div id="campo-antecedente">
+              <label>Cultura antecedente (para o N)</label>
+              <select id="culturaAntecedente">
+                <option value="leguminosa">Leguminosa</option>
+                <option value="consorciacao">Consorciação / pousio com nabo</option>
+                <option value="gramínea">Gramínea</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+        <p class="hint">A correção gradual (Manual CQFS-RS/SC, p.104-105) divide a dose de correção em 2/3 no 1º cultivo e 1/3 no 2º. Em solo arenoso (&lt;20% argila) ou CTC&lt;7,5, evite aplicar a correção total de uma vez.</p>
+        <p class="hint">Amostragem: 0–10 cm em plantio direto consolidado; 0–20 cm em sistema convencional ou na implantação do plantio direto (Cap. 3, Manual CQFS-RS/SC).</p>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Etapa 2</div>
+        <h2>Laudo da análise de solo</h2>
+
+        <fieldset>
+          <legend>Como você tem os dados?</legend>
+          <div class="field-row single">
+            <div>
+              <select id="modoIndices" onchange="alternarModoIndices()">
+                <option value="bruto">Tenho os valores brutos (pH, SMP, Ca, Mg, Al) — o app calcula os índices</option>
+                <option value="manual">Meu laudo já traz os índices prontos (CTC, saturações) — quero digitar direto</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <div id="bloco-indices-bruto">
+          <fieldset>
+            <legend>Acidez</legend>
+            <div class="field-row">
+              <div>
+                <label>pH em água <span class="unit">—</span></label>
+                <input type="number" id="ph" placeholder="ex: 5.2" step="0.1">
+              </div>
+              <div>
+                <label>Índice SMP <span class="unit">—</span></label>
+                <input type="number" id="smp" placeholder="ex: 5.6" step="0.1">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Cátions trocáveis (extrator KCl)</legend>
+            <div class="field-row triple">
+              <div>
+                <label>Ca²⁺ <span class="unit">cmolc/dm³</span></label>
+                <input type="number" id="ca" placeholder="ex: 3.2" step="0.1" min="0">
+              </div>
+              <div>
+                <label>Mg²⁺ <span class="unit">cmolc/dm³</span></label>
+                <input type="number" id="mg" placeholder="ex: 1.1" step="0.1" min="0">
+              </div>
+              <div>
+                <label>Al³⁺ <span class="unit">cmolc/dm³</span></label>
+                <input type="number" id="al" placeholder="ex: 0.8" step="0.1" min="0">
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <div id="bloco-indices-manual" style="display:none;">
+          <fieldset>
+            <legend>pH e índices já calculados (copie direto do seu laudo)</legend>
+            <div class="field-row">
+              <div>
+                <label>pH em água <span class="unit">—</span></label>
+                <input type="number" id="ph_m" placeholder="ex: 5.2" step="0.1">
+              </div>
+              <div>
+                <label>CTC efetiva <span class="unit">cmolc/dm³</span></label>
+                <input type="number" id="ctcef_m" placeholder="ex: 5.3" step="0.1" min="0">
+              </div>
+            </div>
+            <div class="field-row">
+              <div>
+                <label>CTC pH 7,0 <span class="unit">cmolc/dm³</span></label>
+                <input type="number" id="ctcph7_m" placeholder="ex: 11.4" step="0.1" min="0">
+              </div>
+              <div>
+                <label>H+Al <span class="unit">cmolc/dm³</span></label>
+                <input type="number" id="hal_m" placeholder="ex: 6.9" step="0.1" min="0">
+              </div>
+            </div>
+            <div class="field-row">
+              <div>
+                <label>Saturação por Al (m%) <span class="unit">%</span></label>
+                <input type="number" id="satal_m" placeholder="ex: 15.2" step="0.1" min="0">
+              </div>
+              <div>
+                <label>Saturação por bases (V%) <span class="unit">%</span></label>
+                <input type="number" id="satbases_m" placeholder="ex: 39.2" step="0.1" min="0">
+              </div>
+            </div>
+            <div class="field-row">
+              <div>
+                <label>Relação Ca/Mg <span class="unit">—</span></label>
+                <input type="number" id="relcamg_m" placeholder="ex: 2.9" step="0.1" min="0">
+              </div>
+              <div>
+                <label>Relação (Ca+Mg)/K <span class="unit">—</span></label>
+                <input type="number" id="relcamgk_m" placeholder="ex: 28.0" step="0.1" min="0">
+              </div>
+            </div>
+          </fieldset>
+          <p class="hint">Nesse modo o app não recalcula nada — os valores que você digitar aqui são exatamente os usados no resultado e no cálculo de calagem.</p>
+        </div>
+
+        <fieldset>
+          <legend>Fósforo, potássio e textura (extrator Mehlich-1)</legend>
+          <div class="field-row triple">
+            <div>
+              <label>P disponível <span class="unit">mg/dm³</span></label>
+              <input type="number" id="p" placeholder="ex: 8" step="0.1" min="0">
+            </div>
+            <div>
+              <label>K disponível <span class="unit">mg/dm³</span></label>
+              <input type="number" id="k" placeholder="ex: 60" step="1" min="0">
+            </div>
+            <div>
+              <label>Argila <span class="unit">%</span></label>
+              <input type="number" id="argila" placeholder="ex: 35" step="1" min="0" max="100">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Matéria orgânica</legend>
+          <div class="field-row single">
+            <div>
+              <label>Matéria orgânica <span class="unit">%</span></label>
+              <input type="number" id="mo" placeholder="ex: 2.5" step="0.1" min="0">
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Etapa 3</div>
+        <h2>Corretivo e critérios</h2>
+
+        <div class="field-row">
+          <div>
+            <label>PRNT do calcário <span class="unit">%</span></label>
+            <input type="number" id="prnt" value="80" step="1" min="1" max="100">
+          </div>
+          <div>
+            <label>pH-alvo de referência</label>
+            <select id="phalvo">
+              <option value="6.0" selected>6,0 (padrão — culturas de grãos)</option>
+              <option value="5.5">5,5 (solo com V% de base já &gt;65% em PD)</option>
+              <option value="6.5">6,5 (rotação com espécie mais exigente)</option>
+            </select>
+          </div>
+        </div>
+        <p class="hint">O sistema de recomendação para culturas de grãos usa pH-alvo 6,0 (V≈75%). Ajuste apenas se sua rotação de culturas indicar outro alvo.</p>
+
+        <details>
+          <summary>Como as classes de P e K são calculadas agora ℹ<span class="tag">tabela oficial</span></summary>
+          <p class="hint" style="margin-top:10px;">
+            As classes de disponibilidade de P e K (Muito baixo a Muito alto) e as doses de N, P₂O₅ e K₂O
+            vêm agora das tabelas oficiais do Manual CQFS-RS/SC 2016 (Tabelas 6.1, 6.3–6.10 e as tabelas
+            específicas de cada cultura no Capítulo 6.1), extraídas diretamente do PDF do manual. Soja, milho,
+            trigo e feijão são todos do <b>Grupo 2</b> de exigência em P e K (mesma exigência das culturas de grãos)
+            — por isso usam as mesmas tabelas de classificação, mudando apenas a tabela de doses por cultura.
+          </p>
+        </details>
+
+        <details>
+          <summary>Formulações disponíveis para <span id="nome-cultura-form">Soja</span> ⚙︎<span class="tag">muda com a cultura</span></summary>
+          <p class="hint" style="margin-top:10px;">
+            Esta lista já vem pré-preenchida com as formulações NPK mais comuns para a cultura selecionada
+            no topo do formulário. Trocar a cultura atualiza a lista automaticamente. Você ainda pode editar
+            os valores manualmente se seu revendedor tiver opções diferentes.
+          </p>
+          <table class="table-mini">
+            <thead><tr><th>Formulação</th><th>N %</th><th>P₂O₅ %</th><th>K₂O %</th></tr></thead>
+            <tbody id="tbl-formulacoes">
+            </tbody>
+          </table>
+          <div class="field-row" style="margin-top:12px;">
+            <div>
+              <label>Limite seguro de K₂O na linha de semeadura <span class="unit">kg/ha</span></label>
+              <input type="number" id="limiteK" value="80" step="5" min="20">
+            </div>
+            <div>
+              <label>Peso do saco comercial <span class="unit">kg</span></label>
+              <input type="number" id="pesoSaco" value="50" step="1" min="1">
+            </div>
+          </div>
+          <p class="hint">O limite de 80 kg K₂O/ha na linha de semeadura é citado no próprio Manual CQFS-RS/SC (p.104) para evitar dano por salinidade, especialmente com cloreto de potássio. Ajuste apenas se sua realidade de solo/semeadora justificar um valor diferente.</p>
+        </details>
+
+        <button class="calc" onclick="calcular()">Calcular recomendação →</button>
+      </div>
+    </div>
+
+    <!-- ===================== RESULTS COLUMN ===================== -->
+    <div>
+      <div class="card" id="results-card">
+        <div class="section-title">Resultado</div>
+        <h2>Índices de fertilidade</h2>
+        <div id="indices-out">
+          <div class="empty-state">Preencha o laudo de solo e clique em “Calcular recomendação”.</div>
+        </div>
+      </div>
+
+      <div class="card" id="calagem-card" style="display:none;">
+        <div class="section-title">Resultado</div>
+        <h2>Necessidade de calagem</h2>
+        <div id="calagem-out"></div>
+      </div>
+
+      <div class="card" id="npk-card" style="display:none;">
+        <div class="section-title">Resultado</div>
+        <h2>Fósforo, potássio e nitrogênio</h2>
+        <div id="npk-out"></div>
+      </div>
+
+      <div class="card" id="form-card" style="display:none;">
+        <div class="section-title">Resultado</div>
+        <h2>Formulação, sacos e fontes complementares</h2>
+        <div id="form-out"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot-note">
+    <h3>Base técnica e transparência do cálculo</h3>
+    <p>Esta calculadora reproduz as fórmulas de química de solo publicadas no <b>Manual de Calagem e Adubação para os Estados do RS e SC</b> (CQFS-RS/SC, 11ª edição, 2016):</p>
+    <ul>
+      <li><b>CTC efetiva</b> = Ca²⁺ + Mg²⁺ + K⁺ + Al³⁺ (K⁺ em cmolc/dm³ = K mg/dm³ ÷ 391)</li>
+      <li><b>Acidez potencial (H+Al)</b>, estimada pelo índice SMP = e^(10,665 − 1,1483 × SMP) / 10 (Kaminski et al., 2001)</li>
+      <li><b>CTC pH 7,0</b> = Ca²⁺ + Mg²⁺ + K⁺ + (H+Al)</li>
+      <li><b>Saturação por Al (m%)</b> = (Al³⁺ ÷ CTC efetiva) × 100</li>
+      <li><b>Saturação por bases (V%)</b> = (Ca²⁺+Mg²⁺+K⁺ ÷ CTC pH7,0) × 100</li>
+      <li><b>Necessidade de calcário</b> pelo critério da saturação por bases: NC (t/ha, PRNT 100%) = CTCpH7,0 × (V₁ − V₂) ÷ 100, corrigida pelo PRNT informado</li>
+    </ul>
+    <p>As <b>classes de disponibilidade de P e K</b> usam as tabelas oficiais do Manual (Tabela 6.1, p.91; Tabelas 6.3–6.6, p.93-94, para P; Tabelas 6.7–6.10, p.95-96, para K) — soja, milho, trigo e feijão são todos <b>Grupo 2</b> de exigência. As <b>doses de N, P₂O₅ e K₂O por cultura</b> vêm das tabelas específicas do Capítulo 6.1: Soja (p.130), Milho (p.125-127), Trigo (p.132-134), Feijão (p.123-124).</p>
+    <p><b>Nitrogênio:</b> soja fixa N₂ via <i>Bradyrhizobium</i> (sem adubação de base); feijão inocula e complementa se a nodulação falhar; milho e trigo usam a matéria orgânica do solo e a cultura antecedente (leguminosa/gramínea) para estimar a dose — ver texto específico no resultado.</p>
+    <p><b>Formulação e fracionamento:</b> a escolha da fórmula NPK comercial minimiza o excedente de nutriente aplicado em relação à proporção P₂O₅:K₂O exigida pela análise. Quando a dose de K₂O ultrapassa o limite seguro de contato com a semente (80 kg K₂O/ha — este valor é citado no próprio Manual, p.104, não apenas estimado), a ferramenta fraciona a aplicação entre a linha de semeadura (formulação) e uma aplicação complementar a lanço/cobertura com cloreto de potássio (KCl, ~60% K₂O) e, se necessário, superfosfato triplo (SFT, ~41% P₂O₅).</p>
+    <p>Fontes: CQFS-RS/SC (2016), <i>Manual de Calagem e Adubação para os Estados do RS e de SC</i>, 11ª ed.; Kaminski et al. (2001), <i>Rev. Bras. Ci. Solo</i>. Esta ferramenta é um apoio de cálculo — a recomendação final deve ser validada por um(a) engenheiro(a) agrônomo(a).</p>
+  </div>
+</div>
+
+<script>
+// ========================================================================
+// TABELAS OFICIAIS — Manual CQFS-RS/SC 2016 (extraídas do PDF, ver planilha
+// dados_manual_cqfs.xlsx para a fonte completa com página de cada tabela)
+// ========================================================================
+
+// Tabela 6.1 (p.91) — classe de argila (para escolher a coluna de P)
+function classeArgila(pct){
+  if(pct>60) return 0;      // classe 1
+  if(pct>=41) return 1;     // classe 2
+  if(pct>=21) return 2;     // classe 3
+  return 3;                 // classe 4 (<=20%)
+}
+// Tabela 6.1 (p.91) — classe de CTCpH7,0 (para escolher a coluna de K)
+function classeCTCIdx(ctc){
+  if(ctc<=7.5) return 0;
+  if(ctc<=15.0) return 1;
+  if(ctc<=30.0) return 2;
+  return 3;
+}
+function classificarPorLimites(valor, bounds){
+  // bounds = [limite muito_baixo, limite baixo, limite médio, limite alto] (ascendente)
+  if(valor<=bounds[0]) return 0;
+  if(valor<=bounds[1]) return 1;
+  if(valor<=bounds[2]) return 2;
+  if(valor<=bounds[3]) return 3;
+  return 4; // muito alto
+}
+
+// Tabelas 6.3-6.5 (p.93-94): [classe de argila 1..4] -> limites de P (mg/dm3)
+const TABELA_P_GRUPOS = {
+  1: [[5.0,10.0,15.0,30.0],[7.0,14.0,21.0,42.0],[10.0,20.0,30.0,60.0],[17.0,34.0,51.0,102.0]],
+  2: [[3.0,6.0,9.0,18.0],[4.0,8.0,12.0,24.0],[6.0,12.0,18.0,36.0],[10.0,20.0,30.0,60.0]],
+  3: [[1.5,3.0,4.5,9.0],[2.0,4.0,6.0,12.0],[3.0,6.0,9.0,18.0],[5.0,10.0,15.0,30.0]],
+};
+// Tabelas 6.8-6.10 (p.95-96): [classe de CTC 1..4] -> limites de K (mg/dm3)
+const TABELA_K_GRUPOS = {
+  1: [[30,60,90,180],[45,90,135,270],[60,120,180,360],[70,140,210,420]],
+  2: [[20,40,60,120],[30,60,90,180],[40,80,120,240],[45,90,135,270]],
+  3: [[15,30,45,90],[20,40,60,120],[30,60,90,180],[35,70,105,210]],
+};
+const NOMES_CLASSE = ['Muito baixo','Baixo','Médio','Alto','Muito alto'];
+
+function classificarP(valorP, grupoP, argilaPct){
+  const idx = classeArgila(argilaPct);
+  const bounds = TABELA_P_GRUPOS[grupoP][idx];
+  return classificarPorLimites(valorP, bounds);
+}
+function classificarK(valorK, grupoK, ctcPh7){
+  const idx = classeCTCIdx(ctcPh7);
+  const bounds = TABELA_K_GRUPOS[grupoK][idx];
+  return classificarPorLimites(valorK, bounds);
+}
+
+// ---- Registro de culturas (Cap. 6.1, Grãos) — todas Grupo 2 em P e K ----
+const CULTURAS = {
+  soja: {
+    nome:'Soja', grupoP:2, grupoK:2, rendRef:3, incP:15, incK:25,
+    doses:[
+      {p1:155,p2:95, k1:155,k2:115},
+      {p1:95, p2:75, k1:115,k2:95},
+      {p1:85, p2:45, k1:105,k2:75},
+      {p1:45, p2:45, k1:75, k2:75},
+      {p1:0,  p2:45, k1:0,  k2:75},
+    ],
+    n:{tipo:'fixacao'}
+  },
+  milho: {
+    nome:'Milho', grupoP:2, grupoK:2, rendRef:6, incP:15, incK:10,
+    doses:[
+      {p1:200,p2:140,k1:140,k2:100},
+      {p1:140,p2:120,k1:100,k2:80},
+      {p1:130,p2:90, k1:90, k2:60},
+      {p1:90, p2:90, k1:60, k2:60},
+      {p1:0,  p2:90, k1:0,  k2:60},
+    ],
+    n:{tipo:'mo_antecedente3', incremento:15,
+       tabela:{baixo:{leguminosa:70,consorciacao:80,'gramínea':90},
+               medio:{leguminosa:50,consorciacao:60,'gramínea':70},
+               alto:{leguminosa:40,consorciacao:40,'gramínea':50}}}
+  },
+  trigo: {
+    nome:'Trigo', grupoP:2, grupoK:2, rendRef:3, incP:15, incK:10,
+    doses:[
+      {p1:155,p2:95,k1:110,k2:70},
+      {p1:95, p2:75,k1:70, k2:50},
+      {p1:85, p2:45,k1:60, k2:30},
+      {p1:45, p2:45,k1:30, k2:30},
+      {p1:0,  p2:45,k1:0,  k2:30},
+    ],
+    n:{tipo:'mo_antecedente2', incLeg:20, incGram:30,
+       tabela:{baixo:{leguminosa:60,'gramínea':80},
+               medio:{leguminosa:40,'gramínea':60},
+               alto:{leguminosa:20,'gramínea':20}}}
+  },
+  feijao: {
+    nome:'Feijão', grupoP:2, grupoK:2, rendRef:2, incP:15, incK:20,
+    doses:[
+      {p1:140,p2:80,k1:120,k2:80},
+      {p1:80, p2:60,k1:80, k2:60},
+      {p1:70, p2:30,k1:70, k2:40},
+      {p1:30, p2:30,k1:40, k2:40},
+      {p1:0,  p2:30,k1:0,  k2:40},
+    ],
+    n:{tipo:'fixacao_complementar', incremento:20,
+       tabela:{baixo:70, medio:50, alto:30}}
+  }
+};
+
+// ---- Formulações NPK comerciais mais comuns, por cultura ----
+const FORMULACOES_POR_CULTURA = {
+  soja:   { obs: "Como a soja fixa nitrogênio através da inoculação, utiliza-se pouco ou nenhum N na adubação de base.",
+            lista: [
+              {nome:'00-20-20', n:0,  p:20, k:20},
+              {nome:'02-20-20', n:2,  p:20, k:20},
+              {nome:'00-18-18', n:0,  p:18, k:18},
+              {nome:'04-20-20', n:4,  p:20, k:20},
+            ]},
+  feijao: { obs: "Solos com necessidade de fósforo e potássio. O nitrogênio normalmente é complementado em cobertura.",
+            lista: [
+              {nome:'05-20-20', n:5,  p:20, k:20},
+              {nome:'08-20-20', n:8,  p:20, k:20},
+              {nome:'09-33-12', n:9,  p:33, k:12},
+              {nome:'10-20-20', n:10, p:20, k:20},
+            ]},
+  trigo:  { obs: "Aplicação na semeadura, seguida de adubação nitrogenada em cobertura (ureia ou nitrato de amônio).",
+            lista: [
+              {nome:'08-20-20', n:8,  p:20, k:20},
+              {nome:'10-15-15', n:10, p:15, k:15},
+              {nome:'10-20-20', n:10, p:20, k:20},
+              {nome:'05-25-25', n:5,  p:25, k:25},
+            ]},
+  milho:  { obs: "Adubação de plantio, com complemento de nitrogênio em cobertura (ureia, por exemplo).",
+            lista: [
+              {nome:'08-20-20', n:8,  p:20, k:20},
+              {nome:'10-20-20', n:10, p:20, k:20},
+              {nome:'08-28-16', n:8,  p:28, k:16},
+              {nome:'09-33-12', n:9,  p:33, k:12},
+            ]},
+};
+
+function popularFormulacoes(culturaKey){
+  const dados = FORMULACOES_POR_CULTURA[culturaKey];
+  const tbody = document.getElementById('tbl-formulacoes');
+  tbody.innerHTML = dados.lista.map(f => `
+    <tr>
+      <td><input type="text" class="fnome" value="${f.nome}" style="width:70px;"></td>
+      <td><input type="number" class="fn" value="${f.n}" step="1"></td>
+      <td><input type="number" class="fp" value="${f.p}" step="1"></td>
+      <td><input type="number" class="fk" value="${f.k}" step="1"></td>
+    </tr>`).join('');
+  document.getElementById('nome-cultura-form').textContent = CULTURAS[culturaKey].nome;
+}
+
+function alternarCultura(){
+  const cultura = document.getElementById('cultura').value;
+  popularFormulacoes(cultura);
+  const c = CULTURAS[cultura];
+  document.getElementById('hint-rendref').innerHTML =
+    `Rendimento de referência da tabela: <b>${c.rendRef} t/ha</b> (${c.nome.toLowerCase()}). Acima disso, a dose de P e K é acrescida automaticamente.`;
+  // soja e feijão (fixação) não usam "cultura antecedente" para N da mesma forma que milho/trigo
+  const campoAntecedente = document.getElementById('campo-antecedente');
+  const selAntecedente = document.getElementById('culturaAntecedente');
+  if(cultura === 'milho'){
+    selAntecedente.innerHTML = `
+      <option value="leguminosa">Leguminosa</option>
+      <option value="consorciacao">Consorciação / pousio com nabo</option>
+      <option value="gramínea">Gramínea</option>`;
+    campoAntecedente.style.display = 'block';
+  } else if(cultura === 'trigo'){
+    selAntecedente.innerHTML = `
+      <option value="leguminosa">Leguminosa</option>
+      <option value="gramínea">Gramínea</option>`;
+    campoAntecedente.style.display = 'block';
+  } else {
+    campoAntecedente.style.display = 'none';
+  }
+  calcular();
+}
+
+function classificar(valor, mb, b, m, a){
+  if(valor <= mb) return {classe:"Muito baixo", idx:0};
+  if(valor <= b) return {classe:"Baixo", idx:1};
+  if(valor <= m) return {classe:"Médio", idx:2};
+  if(valor <= a) return {classe:"Alto", idx:3};
+  return {classe:"Muito alto", idx:4};
+}
+
+function fmt(n, dec){ return n.toLocaleString('pt-BR', {minimumFractionDigits:dec, maximumFractionDigits:dec}); }
+
+function calcular(){
+  const g = id => parseFloat(document.getElementById(id).value) || 0;
+
+  const area = g('area'), prod = g('produtividade');
+  const modo = document.getElementById('modoIndices').value;
+  const pMehlich = g('p'), kMehlich = g('k'), argila = g('argila'), mo = g('mo');
+  const prnt = g('prnt'), phAlvo = g('phalvo');
+
+  // ---- Índices de fertilidade: calculados OU digitados direto, conforme o modo ----
+  let ph, ctcEfetiva, hAl, ctcPh7, satAl, satBases, relCaMg, relCaMgK;
+
+  if(modo === 'manual'){
+    ph = g('ph_m');
+    ctcEfetiva = g('ctcef_m');
+    ctcPh7 = g('ctcph7_m');
+    hAl = g('hal_m');
+    satAl = g('satal_m');
+    satBases = g('satbases_m');
+    relCaMg = g('relcamg_m');
+    relCaMgK = g('relcamgk_m');
+  } else {
+    ph = g('ph');
+    const smp = g('smp');
+    const ca = g('ca'), mg = g('mg'), al = g('al');
+    const kCmolc = kMehlich / 391;
+    ctcEfetiva = ca + mg + kCmolc + al;
+    hAl = Math.exp(10.665 - 1.1483*smp) / 10;
+    ctcPh7 = ca + mg + kCmolc + hAl;
+    satAl = ctcEfetiva > 0 ? (al/ctcEfetiva)*100 : 0;
+    const somaBases = ca + mg + kCmolc;
+    satBases = ctcPh7 > 0 ? (somaBases/ctcPh7)*100 : 0;
+    relCaMg = mg > 0 ? ca/mg : 0;
+    relCaMgK = kCmolc > 0 ? (ca+mg)/kCmolc : 0;
+  }
+
+  let html = `
+    <div class="kpi-grid">
+      <div class="kpi"><div class="k-label">CTC efetiva</div><div class="k-value">${fmt(ctcEfetiva,1)}</div><div class="k-sub">cmolc/dm³</div></div>
+      <div class="kpi"><div class="k-label">CTC pH 7,0</div><div class="k-value">${fmt(ctcPh7,1)}</div><div class="k-sub">cmolc/dm³</div></div>
+      <div class="kpi"><div class="k-label">H+Al (SMP)</div><div class="k-value">${fmt(hAl,1)}</div><div class="k-sub">cmolc/dm³</div></div>
+      <div class="kpi"><div class="k-label">Sat. por Al (m%)</div><div class="k-value ${satAl>20?'warn':''}">${fmt(satAl,1)}%</div><div class="k-sub">${satAl>20?'crítico p/ soja':'tolerável'}</div></div>
+      <div class="kpi"><div class="k-label">Sat. por bases (V%)</div><div class="k-value">${fmt(satBases,1)}%</div><div class="k-sub">alvo ≈75% p/ pH 6,0</div></div>
+      <div class="kpi"><div class="k-label">Relação Ca/Mg</div><div class="k-value">${fmt(relCaMg,1)}</div><div class="k-sub">ideal 3–5</div></div>
+    </div>
+    <div class="gauge-wrap">
+      <div class="gauge-label-row"><span>V% baixo</span><span>Saturação por bases atual</span><span>V% alto</span></div>
+      <div class="gauge">
+        <div class="gauge-marker" style="left:${Math.min(Math.max(satBases,0),100)}%;"></div>
+      </div>
+    </div>
+    <div class="result-line"><span class="rl-label">Relação (Ca+Mg)/K</span><span class="rl-value">${fmt(relCaMgK,1)}</span></div>
+    <div class="result-line"><span class="rl-label">Matéria orgânica</span><span class="rl-value">${fmt(mo,1)}%</span></div>
+    <div class="hint" style="margin-top:8px;">${modo==='manual' ? 'Valores digitados diretamente por você (modo manual) — nada foi recalculado.' : 'Valores calculados a partir dos dados brutos do laudo.'}</div>
+  `;
+  document.getElementById('indices-out').innerHTML = html;
+
+  // ---- Calagem (critério da saturação por bases) ----
+  let vAlvo = phAlvo === 6.5 ? 85 : (phAlvo === 5.5 ? 65 : 75);
+  if(ctcPh7 < 7.5) vAlvo -= 5;
+  if(ctcPh7 > 15) vAlvo += 5;
+
+  const ncPrnt100 = ctcPh7 * (vAlvo - satBases) / 100;
+  const ncReal = ncPrnt100 > 0 ? ncPrnt100 * (100/prnt) : 0;
+  const totalTon = ncReal * area;
+
+  let calagemHtml = '';
+  if(ncReal <= 0){
+    calagemHtml = `
+      <div class="verdict"><b>Calagem não necessária.</b><br>
+      A saturação por bases atual (${fmt(satBases,1)}%) já atinge ou supera o alvo de ${vAlvo}%
+      para pH de referência ${document.getElementById('phalvo').value}.</div>`;
+  } else {
+    calagemHtml = `
+      <div class="result-line"><span class="rl-label">Saturação por bases alvo (V₁)</span><span class="rl-value">${vAlvo}%</span></div>
+      <div class="result-line"><span class="rl-label">Saturação por bases atual (V₂)</span><span class="rl-value">${fmt(satBases,1)}%</span></div>
+      <div class="result-line"><span class="rl-label">NC — PRNT 100%</span><span class="rl-value">${fmt(ncPrnt100,2)} t/ha</span></div>
+      <div class="result-line"><span class="rl-label">NC — corrigida (PRNT ${fmt(prnt,0)}%)</span><span class="rl-value">${fmt(ncReal,2)} t/ha</span></div>
+      <div class="result-line"><span class="rl-label">Total para a gleba (${fmt(area,1)} ha)</span><span class="rl-value">${fmt(totalTon,2)} t</span></div>
+      <div class="verdict ${satAl>20?'warn':''}">
+        <b>${fmt(ncReal,2)} t/ha de calcário</b> (PRNT ${fmt(prnt,0)}%).<br>
+        Aplicar 60–90 dias antes da semeadura, com incorporação em sistema convencional/implantação
+        de plantio direto; em plantio direto consolidado, aplicar em superfície e permitir tempo de reação.
+        ${satAl>20?'A saturação por alumínio está acima de 20% — priorize a correção antes da semeadura, pois o Al³⁺ é diretamente tóxico às raízes da soja.':''}
+      </div>`;
+  }
+  document.getElementById('calagem-out').innerHTML = calagemHtml;
+  document.getElementById('calagem-card').style.display = 'block';
+
+  // ---- Cultura selecionada ----
+  const culturaKey = document.getElementById('cultura').value;
+  const cultura = CULTURAS[culturaKey];
+  const aplicacao = parseInt(document.getElementById('aplicacaoPK').value);
+  const antecedente = document.getElementById('culturaAntecedente').value;
+
+  // ---- Classificação oficial de P e K (Tabelas 6.1, 6.3-6.10) ----
+  const classPIdx = classificarP(pMehlich, cultura.grupoP, argila);
+  const classKIdx = classificarK(kMehlich, cultura.grupoK, ctcPh7);
+  const doseRow = cultura.doses[classPIdx]; // linha de P usa classe de P
+  const doseRowK = cultura.doses[classKIdx]; // linha de K usa classe de K (podem diferir!)
+
+  const extra = Math.max(0, prod - cultura.rendRef);
+  let doseP = (aplicacao === 1 ? doseRow.p1 : doseRow.p2) + extra*cultura.incP;
+  let doseK = (aplicacao === 1 ? doseRowK.k1 : doseRowK.k2) + extra*cultura.incK;
+  doseP = Math.max(0, doseP);
+  doseK = Math.max(0, doseK);
+  const totalP = doseP*area, totalK = doseK*area;
+
+  // ---- Texto de nitrogênio, específico por cultura ----
+  const moClasse = mo<=2.5 ? 'baixo' : (mo<=5.0 ? 'medio' : 'alto');
+  let textoN = '';
+  if(cultura.n.tipo === 'fixacao'){
+    textoN = `<b>Nitrogênio: inoculação, não adubação.</b><br>
+      Não é recomendada adubação nitrogenada de base para ${cultura.nome.toLowerCase()} bem inoculada.
+      Utilize inoculante turfoso ou líquido com <i>Bradyrhizobium</i> em dose e prazo conforme o fabricante;
+      reinocule em áreas de primeiro cultivo ou com histórico de falha de nodulação.`;
+  } else if(cultura.n.tipo === 'fixacao_complementar'){
+    const doseN = cultura.n.tabela[moClasse] + extra*cultura.n.incremento;
+    textoN = `<b>Nitrogênio: inoculação + complementação, se necessário.</b><br>
+      Inocular as sementes com rizóbio (à sombra, inoculante &lt;25°C). Se aos 15-20 dias a nodulação
+      não for adequada (menos de 20 nódulos/planta ou nódulos claros), aplicar até
+      <b>${fmt(doseN,0)} kg de N/ha</b> em cobertura (V3-V4), conforme MO ${fmt(mo,1)}% (classe "${moClasse}").`;
+  } else if(cultura.n.tipo === 'mo_antecedente3'){
+    const doseN = cultura.n.tabela[moClasse][antecedente] + extra*cultura.n.incremento;
+    textoN = `<b>Nitrogênio: ${fmt(doseN,0)} kg de N/ha</b> (semeadura + cobertura).<br>
+      Baseado em MO ${fmt(mo,1)}% (classe "${moClasse}") e cultura antecedente "${antecedente}".
+      Aplicar 10-30 kg/ha (convencional) ou 20-40 kg/ha (PD em resteva de gramínea) / 10-20 kg/ha
+      (PD em resteva de leguminosa) na semeadura; o restante em cobertura no estádio V4-V6.`;
+  } else if(cultura.n.tipo === 'mo_antecedente2'){
+    const doseN = cultura.n.tabela[moClasse][antecedente] +
+                  extra*(antecedente==='leguminosa'?cultura.n.incLeg:cultura.n.incGram);
+    textoN = `<b>Nitrogênio: ${fmt(doseN,0)} kg de N/ha</b> (semeadura + cobertura).<br>
+      Baseado em MO ${fmt(mo,1)}% (classe "${moClasse}") e cultura antecedente "${antecedente}".
+      Aplicar 15-20 kg/ha na semeadura; o restante em cobertura entre afilhamento e alongamento do colmo.`;
+  }
+
+  let npkHtml = `
+    <div class="kpi-grid" style="grid-template-columns:1fr 1fr;">
+      <div class="kpi"><div class="k-label">Classe de Fósforo</div><div class="k-value">${NOMES_CLASSE[classPIdx]}</div><div class="k-sub">${fmt(pMehlich,1)} mg/dm³ · argila ${fmt(argila,0)}% (grupo ${cultura.grupoP})</div></div>
+      <div class="kpi"><div class="k-label">Classe de Potássio</div><div class="k-value">${NOMES_CLASSE[classKIdx]}</div><div class="k-sub">${fmt(kMehlich,0)} mg/dm³ · CTCpH7 ${fmt(ctcPh7,1)} (grupo ${cultura.grupoK})</div></div>
+    </div>
+    <div class="result-line"><span class="rl-label">Cultura / aplicação</span><span class="rl-value">${cultura.nome} · ${aplicacao}º cultivo</span></div>
+    <div class="result-line"><span class="rl-label">P₂O₅ recomendado</span><span class="rl-value">${fmt(doseP,0)} kg/ha</span></div>
+    <div class="result-line"><span class="rl-label">K₂O recomendado</span><span class="rl-value">${fmt(doseK,0)} kg/ha</span></div>
+    <div class="result-line"><span class="rl-label">Total de P₂O₅ na gleba</span><span class="rl-value">${fmt(totalP,0)} kg</span></div>
+    <div class="result-line"><span class="rl-label">Total de K₂O na gleba</span><span class="rl-value">${fmt(totalK,0)} kg</span></div>
+    <div class="verdict">
+      <b>Fontes usuais:</b> P₂O₅ — MAP, SFT, SSF ou DAP; K₂O — KCl, K₂SO₄ ou KNO₃.
+      ${doseK>50 ? 'Como a dose de K₂O ultrapassa 50 kg/ha, fracione entre a linha de semeadura e uma aplicação a lanço/antecipada, para evitar efeito salino sobre as sementes.' : 'Dose de K₂O compatível com aplicação integral na linha de semeadura (≤50 kg/ha).'}
+    </div>
+    <div class="verdict">
+      ${textoN}
+    </div>
+  `;
+  document.getElementById('npk-out').innerHTML = npkHtml;
+  document.getElementById('npk-card').style.display = 'block';
+
+  // ---- Formulação comercial, sacos e complementação com fontes puras ----
+  const pesoSaco = g('pesoSaco') || 50;
+  const limiteK = g('limiteK') || 80;
+
+  const linhas = document.querySelectorAll('#tbl-formulacoes tr');
+  let formulacoes = [];
+  linhas.forEach(tr=>{
+    const nome = tr.querySelector('.fnome').value;
+    const n = parseFloat(tr.querySelector('.fn').value)||0;
+    const p = parseFloat(tr.querySelector('.fp').value)||0;
+    const k = parseFloat(tr.querySelector('.fk').value)||0;
+    if(p>0 || k>0) formulacoes.push({nome,n,p,k});
+  });
+
+  let formHtml = '';
+
+  if(doseP<=0 && doseK<=0){
+    formHtml = `<div class="empty-state">Classe de fertilidade Alta/Muito alta — sem necessidade de adubação de P e K nesta safra. Reserve a análise para monitorar manutenção no próximo cultivo.</div>`;
+  } else {
+    // escolhe a formulação que minimiza excesso de nutriente + penaliza N desnecessário
+    let melhor = null, melhorScore = Infinity;
+    formulacoes.forEach(f=>{
+      const kgP = f.p>0 ? (doseP/(f.p/100)) : 0;
+      const kgK = f.k>0 ? (doseK/(f.k/100)) : 0;
+      const kgHa = Math.max(kgP, kgK);
+      if(kgHa<=0) return;
+      const entregueP = kgHa*f.p/100;
+      const entregueK = kgHa*f.k/100;
+      const excesso = (entregueP-doseP) + (entregueK-doseK);
+      const entregueN = kgHa*f.n/100;
+      const score = (excesso/(doseP+doseK||1))*100 + entregueN*1.5;
+      if(score < melhorScore){
+        melhorScore = score;
+        melhor = {...f, kgHa, entregueP, entregueK, entregueN};
+      }
+    });
+
+    if(!melhor){
+      formHtml = `<div class="empty-state">Nenhuma formulação cadastrada cobre a necessidade — cadastre uma fórmula na lista editável acima.</div>`;
+    } else {
+      const sacosHa = melhor.kgHa/pesoSaco;
+      const kgArea = melhor.kgHa*area;
+      const sacosArea = kgArea/pesoSaco;
+
+      formHtml += `
+        <div class="verdict">
+          <b>Formulação recomendada: ${melhor.nome}</b><br>
+          É a opção da lista de ${cultura.nome.toLowerCase()} que mais se aproxima da proporção P₂O₅:K₂O exigida (${fmt(doseP,0)}:${fmt(doseK,0)}),
+          com o menor excesso de nutriente aplicado.
+        </div>
+        <div class="hint" style="margin:-6px 0 14px;"><b>Quando é usada (${cultura.nome}):</b> ${FORMULACOES_POR_CULTURA[culturaKey].obs}</div>
+        <div class="result-line"><span class="rl-label">Dose da formulação</span><span class="rl-value">${fmt(melhor.kgHa,0)} kg/ha</span></div>
+        <div class="result-line"><span class="rl-label">Sacos de ${fmt(pesoSaco,0)} kg / ha</span><span class="rl-value">${fmt(sacosHa,1)} sc/ha</span></div>
+        <div class="result-line"><span class="rl-label">Total para a gleba (${fmt(area,1)} ha)</span><span class="rl-value">${fmt(kgArea,0)} kg (${fmt(sacosArea,1)} sc)</span></div>
+        <div class="result-line"><span class="rl-label">Entrega real: N / P₂O₅ / K₂O</span><span class="rl-value">${fmt(melhor.entregueN,0)} / ${fmt(melhor.entregueP,0)} / ${fmt(melhor.entregueK,0)} kg/ha</span></div>
+      `;
+
+      // checagem de segurança de K na linha + complementação
+      if(doseK > limiteK){
+        const kgHaSemente = limiteK/(melhor.k/100);
+        const pEntregueNaSemente = kgHaSemente*melhor.p/100;
+        const kFaltante = doseK - limiteK;
+        const kclKgHa = kFaltante/0.60;
+        const kclSacosHa = kclKgHa/pesoSaco;
+        const kclKgArea = kclKgHa*area;
+        const kclSacosArea = kclKgArea/pesoSaco;
+
+        let pComplementoHtml = '';
+        const pFaltante = doseP - pEntregueNaSemente;
+        if(pFaltante > 15){
+          const sftKgHa = pFaltante/0.41;
+          const sftSacosHa = sftKgHa/pesoSaco;
+          const sftKgArea = sftKgHa*area;
+          const sftSacosArea = sftKgArea/pesoSaco;
+          pComplementoHtml = `
+            <div class="result-line"><span class="rl-label">SFT complementar (41% P₂O₅)</span><span class="rl-value">${fmt(sftKgHa,0)} kg/ha</span></div>
+            <div class="result-line"><span class="rl-label">Sacos de SFT / ha</span><span class="rl-value">${fmt(sftSacosHa,1)} sc/ha</span></div>
+            <div class="result-line"><span class="rl-label">Total de SFT na gleba</span><span class="rl-value">${fmt(sftKgArea,0)} kg (${fmt(sftSacosArea,1)} sc)</span></div>`;
+        }
+
+        formHtml += `
+          <div class="verdict warn">
+            <b>Atenção: dose de K₂O (${fmt(doseK,0)} kg/ha) acima do limite seguro na linha (${fmt(limiteK,0)} kg/ha).</b><br>
+            Aplicar toda a dose de ${melhor.nome} na linha de semeadura arrisca dano por salinidade à
+            semente/plântula. Divida a aplicação:
+          </div>
+          <div class="result-line"><span class="rl-label">1) Na linha, na semeadura — ${melhor.nome}</span><span class="rl-value">${fmt(kgHaSemente,0)} kg/ha</span></div>
+          <div class="result-line"><span class="rl-label">2) A lanço, pré-plantio ou cobertura (V3–V5) — KCl (60% K₂O)</span><span class="rl-value">${fmt(kclKgHa,0)} kg/ha</span></div>
+          <div class="result-line"><span class="rl-label">Sacos de KCl / ha</span><span class="rl-value">${fmt(kclSacosHa,1)} sc/ha</span></div>
+          <div class="result-line"><span class="rl-label">Total de KCl na gleba</span><span class="rl-value">${fmt(kclKgArea,0)} kg (${fmt(kclSacosArea,1)} sc)</span></div>
+          ${pComplementoHtml}
+          <div class="hint" style="margin-top:8px;">
+            Se optar por aplicar tudo a lanço (fora da linha), a restrição de salinidade deixa de valer e a
+            divisão acima é dispensável — mas em plantio direto a incorporação do KCl a lanço é mais lenta.
+          </div>
+        `;
+      } else {
+        formHtml += `
+          <div class="verdict">
+            Dose de K₂O dentro do limite seguro para aplicação integral na linha de semeadura — não é
+            necessário fracionar com cloreto de potássio à parte.
+          </div>`;
+      }
+    }
+  }
+
+  document.getElementById('form-out').innerHTML = formHtml;
+  document.getElementById('form-card').style.display = 'block';
+}
+
+// calcula uma vez com os valores padrão ao carregar
+window.addEventListener('DOMContentLoaded', ()=>{ alternarCultura(); calcular(); });
+
+// ---- Alternar entre modo bruto e modo índices manuais ----
+function alternarModoIndices(){
+  const modo = document.getElementById('modoIndices').value;
+  document.getElementById('bloco-indices-bruto').style.display = modo === 'manual' ? 'none' : 'block';
+  document.getElementById('bloco-indices-manual').style.display = modo === 'manual' ? 'block' : 'none';
+}
+
+// ---- Limpar dados de exemplo / detectar edição real do usuário ----
+const CAMPOS_LAUDO = ['ph','smp','ca','mg','al','p','k','argila','mo',
+                       'ph_m','ctcef_m','ctcph7_m','hal_m','satal_m','satbases_m','relcamg_m','relcamgk_m'];
+
+function limparFormulario(){
+  CAMPOS_LAUDO.forEach(id=>{
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('demo-banner').style.display = 'none';
+
+  // esconde os resultados até o usuário calcular com dados reais
+  document.getElementById('indices-out').innerHTML =
+    '<div class="empty-state">Preencha o laudo de solo com os valores reais e clique em "Calcular recomendação".</div>';
+  document.getElementById('calagem-card').style.display = 'none';
+  document.getElementById('npk-card').style.display = 'none';
+  document.getElementById('form-card').style.display = 'none';
+
+  document.getElementById('ph').focus();
+}
+
+CAMPOS_LAUDO.forEach(id=>{
+  document.getElementById(id).addEventListener('input', ()=>{
+    document.getElementById('demo-banner').style.display = 'none';
+  });
+});
+</script>
+</body>
+</html>
